@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  version: "1.1.10"
+
+package:
+  name: pytimeparse
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytimeparse/pytimeparse-${{ version }}.tar.gz
+  sha256: ecf0ee613a72cb0b1d3d5404bd398a64266576fc36ccf3149178af6f2ec6f736
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - pytimeparse
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/wroberts/pytimeparse
+  license: MIT
+  license_file: LICENSE.rst
+  summary: A small Python library to parse various kinds of time expressions
+  documentation: https://github.com/wroberts/pytimeparse
+  repository: https://github.com/wroberts/pytimeparse
+
+extra:
+  recipe-maintainers:
+    - pmlandwehr
